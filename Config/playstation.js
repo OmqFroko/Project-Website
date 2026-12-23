@@ -97,6 +97,12 @@ function render() {
     nodes.push(gameCard(game));
   });
   document.getElementById("ps-list").replaceChildren(...nodes);
+    const links = nodes.filter((node) => node.tagName === "H2").map((heading, index) => {
+    heading.id = `series-${index}`;
+    return el("a", { href: `#${heading.id}`, textContent: heading.textContent });
+  });
+  const nav = el("nav", { id: "ps-nav", ariaLabel: "Series" }, ...links);
+  document.getElementById("ps-list").before(nav);
 }
 
 document.addEventListener("DOMContentLoaded", render);
