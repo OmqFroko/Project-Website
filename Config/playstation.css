@@ -1,0 +1,60 @@
+.ps h1 { font-size: clamp(30px, 6vw, 46px); }
+.ps h2 { margin: 40px 0 14px; font-size: 22px; }
+#ps-summary { padding: 22px 24px; background: var(--wk-surface); border: 1px solid var(--wk-border); border-radius: var(--wk-radius); }
+#ps-summary p { margin: 12px 0 0; color: var(--wk-muted); }
+.ps-bar { display: grid; grid-template-columns: 9em 1fr 9em; gap: 12px; align-items: center; margin: 8px 0; font-size: 13px; }
+.ps-bar__track { height: 10px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.12); }
+.ps-bar__fill { height: 100%; border-radius: inherit; background: var(--wk-gradient); animation: ps-fill 1.2s var(--wk-ease) backwards; }
+.ps-bar--extra .ps-bar__fill { background: var(--wk-accent-2); }
+.ps-bar__value { text-align: right; font-variant-numeric: tabular-nums; }
+@keyframes ps-fill { from { width: 0; } }
+
+.ps-game { background: var(--wk-surface); border: 1px solid var(--wk-border); border-radius: 20px; margin-bottom: 24px; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+.ps-game:hover { border-color: var(--wk-accent); box-shadow: 0 20px 50px -28px var(--wk-accent); }
+.ps-game.has-plat { border-color: #b8cbe0; }
+.ps-hero { position: relative; min-height: 260px; display: flex; align-items: flex-end; overflow: hidden; }
+.ps-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: scale .8s var(--wk-ease);
+  -webkit-mask-image: linear-gradient(to right, transparent 10%, #000 90%); mask-image: linear-gradient(to right, transparent 10%, #000 90%); }
+.ps-game:hover .ps-cover { scale: 1.04; }
+.ps-hero__content { position: relative; flex: 1; padding: 24px; text-shadow: 0 1px 6px #000; }
+.ps-hero h3 { margin: 0; font-size: 28px; }
+.ps-badge { margin: 4px 0 18px; font-size: 13px; color: var(--wk-muted); }
+.has-plat .ps-badge { color: #cfe0f5; }
+.ps-reason { margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--wk-accent); font-size: 13px; }
+
+.ps-game summary { cursor: pointer; padding: 14px 24px; border-top: 1px solid var(--wk-border); }
+.ps-game summary:hover { background: var(--wk-raised); }
+.ps-pack { padding: 6px 24px 18px; }
+.ps-pack h4 { display: flex; justify-content: space-between; margin: 10px 0; }
+.ps-pack h4 span { color: var(--wk-muted); }
+.ps-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.ps-items li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; border: 1px dashed var(--wk-border); color: var(--wk-muted); transition: translate .2s var(--wk-ease); }
+.ps-items li:hover { translate: 0 -2px; }
+.ps-items li.is-done { border-style: solid; background: var(--wk-accent-soft); color: var(--wk-text); }
+.ps-mark { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font-size: 11px; }
+.is-done .ps-mark { background: var(--wk-accent); border-color: var(--wk-accent); color: #0d0f17; }
+.ps-pack--goals .is-done .ps-mark { background: var(--wk-accent-2); border-color: var(--wk-accent-2); }
+
+@supports (animation-timeline: view()) {
+  .ps-game { animation: wk-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+}
+@media (max-width: 560px) {
+  .ps-bar { grid-template-columns: 1fr auto; }
+  .ps-bar__track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* platinum effect — tune here */
+.ps-game.has-plat { --plat: #cfe0f5; --shine-speed: 4.5s; animation: ps-glow 3s ease-in-out infinite; }
+.has-plat .ps-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(207,224,245,.28) 50%, transparent 60%);
+  translate: -100% 0;
+  animation: ps-shine var(--shine-speed) ease-in-out infinite;
+}
+.has-plat .ps-badge { color: var(--plat); text-shadow: 0 0 10px var(--plat); }
+
+@keyframes ps-shine { 60%, 100% { translate: 100% 0; } }
+@keyframes ps-glow {
+  0%, 100% { box-shadow: 0 0 12px -4px var(--plat); }
+  50% { box-shadow: 0 0 28px 0 var(--plat); }
+}
