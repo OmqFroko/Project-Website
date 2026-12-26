@@ -48,7 +48,6 @@ const GAMES = [
     number: 2,
     cover: "Images/covers/re2.jpg",
     platinum: "yes",
-    reason: "Achievement 'Hell of a Sheriff' is too difficulty for me to care enough.",
     packs: [
       { name: "Base game", trophies: [
         ["Raccoon City Native", true],
@@ -95,7 +94,7 @@ const GAMES = [
         ["Grim Reaper", true],
       ] },
       { name: "The Ghost Survivors", trophies: [
-        ["Hell of a Sheriff", false],
+        ["Hell of a Sheriff", true],
         ["Got 'Em", true],
       ] },
       { name: "Another Survivor", trophies: [
