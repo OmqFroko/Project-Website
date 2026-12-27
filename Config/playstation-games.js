@@ -780,4 +780,36 @@ const GAMES = [
       ] },
     ],
   },
+  {
+    title: "Uncharted 2: Among Thieves Remastered",
+    series: "Uncharted",
+    number: 2,
+    cover: "Images/covers/u2.jpg",
+    platinum: "yes",
+    reason: "Achievement 'Charted! - Brutal' is too difficulty for me to care enough.",
+    packs: [
+      { name: "Base game", total: 45, earned: 45 },
+      { name: "Extended Collection Trophies", trophies: [
+        ["Charted! - Brutal", false],
+        ["Supernatural Born Killers", true],
+        ["Cosplay", true],
+        ["YOLO Among Thieves", true],
+        ["Too Fat Too Furious", true],
+        ["Take Me to Your Leader", true],
+        ["Needer for Speeder", true],
+        ["Cheat Hard to Cheat Harder", true],
+      ] },
+    ],
+  },
+  {
+    title: "Uncharted 3: Drake's Deception Remastered",
+    series: "Uncharted",
+    number: 3,
+    cover: "Images/covers/u3.avif",
+    platinum: "yes",
+    packs: [
+      { name: "Base game", total: 51, earned: 51 },
+      { name: "Extended Collection Trophies", total: 8, earned: 8 },
+    ],
+  },
 ];
